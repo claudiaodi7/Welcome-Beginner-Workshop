@@ -2,6 +2,7 @@
   --bg: #000000;
   --text: #ffffff;
   --muted: #bdbdbd;
+  --line: rgba(255, 255, 255, 0.08);
 }
 
 * {
@@ -35,18 +36,63 @@ h1 {
   display: grid;
   place-items: center;
   padding: 24px;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
   background:
     radial-gradient(circle at top, rgba(255, 255, 255, 0.06), transparent 24%),
-    #000000;
+    linear-gradient(180deg, #000000 0%, #060606 100%);
 }
 
 .single-hero {
-  width: min(100%, 900px);
+  width: min(100%, 1400px);
+  position: relative;
+  z-index: 1;
   text-align: center;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 18px;
+}
+
+.background-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(20px);
+  opacity: 0.55;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.background-orb-left {
+  top: 8%;
+  left: -8%;
+  width: 32rem;
+  height: 32rem;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.14), transparent 62%);
+  animation: drift-left 12s ease-in-out infinite alternate;
+}
+
+.background-orb-right {
+  right: -10%;
+  bottom: 4%;
+  width: 26rem;
+  height: 26rem;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.1), transparent 60%);
+  animation: drift-right 14s ease-in-out infinite alternate;
+}
+
+.background-grid {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  opacity: 0.3;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 40px 40px;
+  mask-image: radial-gradient(circle at center, black 30%, transparent 78%);
+  animation: grid-shift 20s linear infinite;
 }
 
 .single-eyebrow {
@@ -58,9 +104,57 @@ h1 {
 }
 
 .single-hero h1 {
-  font-size: clamp(4rem, 14vw, 10rem);
-  line-height: 0.9;
+  font-size: clamp(4.5rem, 18vw, 14rem);
+  line-height: 0.82;
   letter-spacing: -0.06em;
+}
+
+.name-button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  transition: transform 220ms ease;
+}
+
+.name-button:hover {
+  transform: scale(1.02);
+}
+
+.name-button:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.6);
+  outline-offset: 10px;
+  border-radius: 18px;
+}
+
+.interactive-name {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: clamp(0.15rem, 1.2vw, 1rem);
+}
+
+.name-letter {
+  display: inline-block;
+  transition:
+    transform 700ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    text-shadow 280ms ease;
+  will-change: transform;
+  animation:
+    letter-float 6.8s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite,
+    letter-glow 4.2s ease-in-out infinite;
+  animation-delay: var(--float-delay), var(--float-delay);
+}
+
+.name-button:hover .name-letter {
+  text-shadow: 0 0 24px rgba(255, 255, 255, 0.26);
+  animation-duration: 3s, 2.4s;
+}
+
+.name-button.is-bursting .name-letter {
+  animation: letter-burst 900ms cubic-bezier(0.22, 1, 0.36, 1);
+  animation-delay: var(--delay);
 }
 
 .single-description {
@@ -68,6 +162,123 @@ h1 {
   font-size: clamp(1rem, 2.3vw, 1.3rem);
   line-height: 1.7;
   color: var(--muted);
+  animation: description-fade 5s ease-in-out infinite;
+}
+
+.contact-number {
+  position: absolute;
+  left: 24px;
+  right: 24px;
+  bottom: 18px;
+  z-index: 1;
+  text-align: center;
+  font-family: "Trebuchet MS", sans-serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+@keyframes letter-burst {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  }
+
+  35% {
+    transform:
+      translate3d(var(--offset-x), var(--offset-y), 0)
+      rotate(var(--rotate))
+      scale(1.08);
+  }
+
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  }
+}
+
+@keyframes letter-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+
+  14% {
+    transform: translate3d(-26px, -34px, 0) rotate(-7deg) scale(1.02);
+  }
+
+  29% {
+    transform: translate3d(20px, 10px, 0) rotate(5deg) scale(0.98);
+  }
+
+  43% {
+    transform: translate3d(34px, -20px, 0) rotate(8deg) scale(1.03);
+  }
+
+  58% {
+    transform: translate3d(-18px, 28px, 0) rotate(-5deg) scale(0.99);
+  }
+
+  76% {
+    transform: translate3d(12px, 42px, 0) rotate(4deg) scale(1.01);
+  }
+
+  90% {
+    transform: translate3d(-30px, 8px, 0) rotate(-6deg) scale(1);
+  }
+}
+
+@keyframes letter-glow {
+  0%,
+  100% {
+    opacity: 0.92;
+    text-shadow: 0 0 0 rgba(255, 255, 255, 0);
+  }
+
+  50% {
+    opacity: 1;
+    text-shadow: 0 0 22px rgba(255, 255, 255, 0.18);
+  }
+}
+
+@keyframes drift-left {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  100% {
+    transform: translate3d(60px, 36px, 0) scale(1.12);
+  }
+}
+
+@keyframes drift-right {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  100% {
+    transform: translate3d(-48px, -28px, 0) scale(1.08);
+  }
+}
+
+@keyframes grid-shift {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+
+  100% {
+    transform: translate3d(40px, 24px, 0);
+  }
+}
+
+@keyframes description-fade {
+  0%,
+  100% {
+    opacity: 0.78;
+  }
+
+  50% {
+    opacity: 1;
+  }
 }
 
 @media (max-width: 640px) {
@@ -76,6 +287,26 @@ h1 {
   }
 
   .single-hero h1 {
-    font-size: clamp(3.4rem, 18vw, 5.6rem);
+    font-size: clamp(3.4rem, 20vw, 6.2rem);
+  }
+
+  .interactive-name {
+    gap: 0.08rem;
+  }
+
+  .background-orb-left {
+    width: 20rem;
+    height: 20rem;
+  }
+
+  .background-orb-right {
+    width: 16rem;
+    height: 16rem;
+  }
+
+  .contact-number {
+    bottom: 14px;
+    font-size: 0.64rem;
+    letter-spacing: 0.18em;
   }
 }

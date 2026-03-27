@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Kim Minseo | Developer Portfolio",
+  title: "Claudia | Developer Portfolio",
   description:
-    "A one-page developer portfolio built with Next.js, focused on frontend craft and product-minded engineering.",
+    "A one-page developer portfolio for Claudia with an interactive animated name.",
 };
 
 export default function RootLayout({
